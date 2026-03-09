@@ -1,0 +1,22 @@
+package com.microservice.api_gateway;
+
+import org.springframework.cloud.gateway.route.RouteLocator;
+import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class GatewayConfig {
+
+    @Bean
+    public RouteLocator customRouteLocator(RouteLocatorBuilder builder) {
+        return builder.routes()
+            .route("question-service", r -> r
+                .path("/question/**")
+                .uri("lb://question-service"))
+            .route("quiz-service", r -> r
+                .path("/quiz/**")
+                .uri("lb://quiz-service"))
+            .build();
+    }
+}
